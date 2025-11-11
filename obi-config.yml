@@ -1,0 +1,38 @@
+# obi-config.yml
+network:
+  enable: true
+
+discovery:
+  instrument:
+    - open_ports: 443
+    - open_ports: 5432
+    - open_ports: 5433
+    - open_ports: 5434
+    - open_ports: 2283
+    - open_ports: 6379
+
+otel_traces_export:
+  endpoint: http://host.docker.internal:4318
+
+otel_metrics_export:
+  endpoint: http://host.docker.internal:4318
+  features: ["application", "network"]
+
+ebpf:
+  context_propagation: "all"
+  track_request_headers: true
+
+log_level: INFO
+
+attributes:
+  select:
+    obi_network_flow_bytes:
+      # limit the OTEL_EBPF_network_flow_bytes attributes to only the three attributes
+      include:
+        - obi.ip
+        - direction
+        - src.name
+        - dst.name
+        - dst.port
+        - iface
+        - transport

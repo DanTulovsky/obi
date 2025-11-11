@@ -1,0 +1,15 @@
+services:
+  obi:
+    image: otel/ebpf-instrument:main
+    container_name: obi
+    privileged: true
+    pid: host
+    network_mode: host
+    command: --config=/config.yml
+    volumes:
+      - /sys/kernel/security:/sys/kernel/security:ro
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+      - ./obi-config.yml:/config.yml:ro
+    extra_hosts:
+      - "host.docker.internal:172.17.0.1"
+
